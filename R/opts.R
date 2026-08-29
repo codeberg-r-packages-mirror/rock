@@ -163,7 +163,7 @@ opts$reset <- function(...) {
 
 opts$defaults <-
   list(### Used throughout
-       codeRegexes = c(codes = "\\[\\[\\s*([a-zA-Z][a-zA-Z0-9_>]*)\\s*(;[0-9]*\\s*-\\s*[0-9]*)?\\s*\\]\\]",
+       codeRegexes = c(codes = "\\[\\[\\s*(([a-zA-Z][a-zA-Z0-9_]*\\s*>?\\s*)+)\\s*(;[0-9]*\\s*-\\s*[0-9]*)?\\s*\\]\\]",
                        ci = "\\[\\[ci\\s*--\\s*([a-zA-Z0-9_>]+)\\s*(;[0-9]*\\s*-\\s*[0-9]*)?\\s*\\]\\]"),
        idRegexes = c(caseId = "\\[\\[cid\\s*[=:]\\s*([a-zA-Z0-9_]+)\\s*\\]\\]"#,,
                      # coderId = "\\[\\[coderId[=:]([a-zA-Z0-9_]+)\\]\\]",
