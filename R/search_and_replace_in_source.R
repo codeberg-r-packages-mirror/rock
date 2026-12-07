@@ -35,6 +35,11 @@ search_and_replace_in_source <- function(input,
                                          rlWarn = rock::opts$get(rlWarn),
                                          silent=FALSE) {
 
+  msg(
+    "\nStarting to read file '", input, "'.\n",
+    silent = silent
+  );
+
   if ((length(input) == 1) && file.exists(input)) {
     res <- readLines(input,
                      encoding=encoding,
@@ -42,6 +47,11 @@ search_and_replace_in_source <- function(input,
   } else {
     res <- input;
   }
+
+  msg(
+    "\nSuccessfully read file. Applying replacements.\n",
+    silent = silent
+  );
 
   if (is.null(replacements)) {
     stop("You have to specify one or more replacements. Specify them in a list ",
@@ -60,6 +70,11 @@ search_and_replace_in_source <- function(input,
                   perl=TRUE);
     }
   }
+
+  msg(
+    "\nApplied replacements. Writing output file.\n",
+    silent = silent
+  );
 
   if (is.null(output)) {
     attr(res, "output") <- "returned";

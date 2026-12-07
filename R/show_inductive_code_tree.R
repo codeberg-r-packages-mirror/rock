@@ -26,8 +26,8 @@ show_inductive_code_tree <- function(x,
                                      edgeStyle = list(arrowhead = "none"),
                                      graphStyle = list(rankdir = "LR")) {
 
-  if (!(("rock_parsedSources" %in% class(x)) |
-        ("rock_parsedSource"  %in% class(x)))) {
+  if (!(inherits(x, "rock_parsedSources") |
+        inherits(x, "rock_parsedSource"))) {
     stop("As `x`, you must pass either an `rock_parsedSource` or ",
          "an `rock_parsedSources` object (i.e. either the result ",
          "from a call to `rock::parseSource()` or the result from ",

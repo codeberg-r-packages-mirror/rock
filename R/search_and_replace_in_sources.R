@@ -90,7 +90,7 @@ search_and_replace_in_sources <- function(input,
                                      replacements=replacements,
                                      preventOverwriting=preventOverwriting,
                                      encoding=encoding,
-                                     silent=TRUE);
+                                     silent=silent);
       if (attr(single_search_replace_result,
                "output") == "existed") {
         skippedFiles <-
